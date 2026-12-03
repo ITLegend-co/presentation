@@ -49,3 +49,11 @@ The presentation automatically requests the image filenames listed below from th
 - `image(20261203-013451).png`
 - `image(20261203-013443).png`
 - `image(20261203-013435).png`
+
+### Upcoming IT Helpdesk System
+
+- `Screenshot 2026-12-03 104953.png` — Tickets
+- `Screenshot 2026-12-03 105022.png` — UPS Reminders
+- `Screenshot 2026-12-03 105052.png` — Device Monitoring
+
+Redact staff names, email addresses, device names and confidential ticket details before uploading to this public repository.
