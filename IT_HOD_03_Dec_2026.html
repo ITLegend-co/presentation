@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123f36" />
+  <title>Christmas IT Briefing — 3 December 2026</title>
+  <style>
+:root {
+  --ink: #f8f0d8;
+  --muted: #d9c9a7;
+  --chalk: #f7f1dc;
+  --board: #16392f;
+  --board-deep: #0d2922;
+  --board-soft: #245245;
+  --cream: #fff7e6;
+  --paper: #fffaf0;
+  --paper-line: #dfc89b;
+  --red: #df4c34;
+  --mustard: #e0aa35;
+  --green: #5ca06d;
+  --blue: #5a9ab5;
+  --purple: #8a70a8;
+  --orange: #d9813d;
+  --brown: #704731;
+  --wood1: #a96f45;
+  --wood2: #bd8050;
+  --wood3: #8e5a37;
+  --shadow: 0 24px 55px rgba(28, 17, 8, .28);
+  --paper-shadow: 0 14px 28px rgba(49, 30, 14, .18);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", Arial, sans-serif;
+  color: #31251c;
+  background:
+    linear-gradient(rgba(255,255,255,.04), rgba(0,0,0,.04)),
+    repeating-linear-gradient(
+      90deg,
+      var(--wood1) 0 150px,
+      #9a613d 150px 154px,
+      var(--wood2) 154px 305px,
+      #a66b42 305px 309px,
+      var(--wood3) 309px 460px,
+      #7d4d30 460px 464px
+    );
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .22;
+  background:
+    repeating-linear-gradient(2deg, rgba(53,26,11,.12) 0 1px, transparent 1px 8px),
+    linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+}
+
+button { font: inherit; }
+
+/* ---------- START SCREEN ---------- */
+
+body.presentation-locked { overflow: hidden; }
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255,255,255,.08), transparent 28%),
+    linear-gradient(rgba(8,30,24,.94), rgba(8,30,24,.98)),
+    repeating-linear-gradient(0deg, transparent 0 48px, rgba(255,255,255,.025) 48px 49px);
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+.start-screen::before {
+  content: "";
+  position: absolute;
+  inset: 26px;
+  border: 2px solid rgba(244,231,190,.18);
+  border-radius: 34px;
+  box-shadow: inset 0 0 0 8px rgba(255,255,255,.015);
+  pointer-events: none;
+}
+
+.start-kitchen-card {
+  width: min(760px, 92vw);
+  padding: clamp(30px, 5vw, 56px);
+  border: 2px solid rgba(249,238,207,.36);
+  border-radius: 28px;
+  text-align: center;
+  color: var(--chalk);
+  background:
+    linear-gradient(rgba(255,255,255,.025), rgba(0,0,0,.06)),
+    var(--board);
+  box-shadow: 0 35px 70px rgba(0,0,0,.38);
+  position: relative;
+  overflow: hidden;
+}
+
+.start-kitchen-card::after {
+  content: "✦  ✦  ✦";
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  color: rgba(255,245,212,.18);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.5rem;
+  letter-spacing: .25em;
+}
+
+.start-sign {
+  display: inline-block;
+  padding: 7px 14px;
+  border: 2px solid rgba(255,241,203,.6);
+  border-radius: 999px;
+  font-family: "Fredoka", sans-serif;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: #f6df9e;
+}
+
+.start-cloche {
+  margin: 18px auto 8px;
+  font-size: clamp(4rem, 10vw, 7.5rem);
+  filter: drop-shadow(0 13px 12px rgba(0,0,0,.3));
+  animation: clocheFloat 3s ease-in-out infinite;
+}
+
+.start-presentation-btn {
+  display: grid;
+  gap: 5px;
+  width: min(560px, 100%);
+  margin: 0 auto;
+  padding: 20px 30px;
+  border: 3px solid #f6d56f;
+  border-radius: 18px;
+  color: #2d2419;
+  background: linear-gradient(145deg, #f6d56f, #e4ad39);
+  box-shadow: 0 15px 0 #9a6821, 0 25px 32px rgba(0,0,0,.24);
+  cursor: pointer;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.55rem, 4vw, 3.15rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.start-presentation-btn small {
+  font-family: "Patrick Hand", cursive;
+  font-size: clamp(.95rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  opacity: .72;
+}
+
+.start-presentation-btn:hover,
+.start-presentation-btn:focus-visible {
+  outline: none;
+  transform: translateY(-6px) rotate(-.5deg);
+  box-shadow: 0 20px 0 #9a6821, 0 31px 38px rgba(0,0,0,.28);
+}
+
+.start-presentation-btn:active {
+  transform: translateY(7px);
+  box-shadow: 0 7px 0 #9a6821, 0 14px 20px rgba(0,0,0,.22);
+}
+
+.start-screen.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.start-screen.is-leaving .start-kitchen-card {
+  animation: ticketExit .7s cubic-bezier(.2,.8,.2,1) both;
+}
+
+body:not(.presentation-started) .deck-shell {
+  transform: scale(.985);
+  filter: blur(5px);
+}
+
+body.presentation-started .deck-shell {
+  animation: serviceReveal .8s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* ---------- BACKGROUND PROPS ---------- */
+
+.table-prop {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgba(48,25,11,.22));
+}
+
+.prop-lemon {
+  top: -16px;
+  left: -18px;
+  font-size: 4.8rem;
+  transform: rotate(-18deg);
+}
+
+.prop-leaf {
+  right: 8px;
+  bottom: 10px;
+  font-size: 4rem;
+  transform: rotate(8deg);
+}
+
+.prop-napkin {
+  right: -24px;
+  top: -2px;
+  width: 160px;
+  height: 150px;
+  opacity: .58;
+  transform: rotate(5deg);
+  background:
+    linear-gradient(45deg, #fff 25%, transparent 25% 75%, #fff 75%),
+    linear-gradient(45deg, #fff 25%, #d94b37 25% 75%, #fff 75%);
+  background-position: 0 0, 14px 14px;
+  background-size: 28px 28px;
+  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0 62%);
+  z-index: -1;
+}
+
+/* ---------- LAYOUT ---------- */
+
+.deck-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+}
+
+.sidebar {
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+  margin: 18px 0 18px 18px;
+  padding: 20px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border: 4px solid #543621;
+  border-radius: 22px;
+  color: var(--chalk);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 34px),
+    linear-gradient(150deg, #1b4539, #0f3028);
+  box-shadow: var(--shadow), inset 0 0 0 2px rgba(255,255,255,.04);
+  transition: transform .25s ease, margin-left .25s ease;
+}
+
+.sidebar.hidden {
+  margin-left: -288px;
+  transform: translateX(-8px);
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  background: #f2d06e;
+  box-shadow: 0 7px 0 #a77023;
+}
+
+.brand-kicker {
+  margin: 0 0 2px;
+  color: #f4d27a;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.08rem;
+}
+
+.brand-block h1 {
+  margin: 0;
+  color: white;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.12rem;
+  line-height: 1.05;
+}
+
+.sidebar-note {
+  align-self: flex-end;
+  width: 145px;
+  padding: 10px 13px;
+  color: #382817;
+  background: #f4d76c;
+  box-shadow: 0 8px 0 #a97629;
+  transform: rotate(1.8deg);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.04rem;
+  line-height: 1.03;
+}
+
+.slide-nav {
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 7px;
+  padding-right: 4px;
+}
+
+.slide-nav::-webkit-scrollbar { width: 7px; }
+.slide-nav::-webkit-scrollbar-thumb {
+  background: rgba(247,239,215,.2);
+  border-radius: 99px;
+}
+
+.slide-nav button {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px dashed rgba(249,239,212,.16);
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 9px;
+  align-items: center;
+  text-align: left;
+  color: #ece1c4;
+  background: rgba(255,255,255,.025);
+  cursor: pointer;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+
+.slide-nav button:hover {
+  transform: translateX(5px);
+  background: rgba(255,255,255,.07);
+}
+
+.slide-nav button.active {
+  color: #2d2419;
+  border-color: #f2d06e;
+  background: #f2d06e;
+  transform: translateX(6px);
+}
+
+.nav-food {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  font-size: 1.1rem;
+}
+
+.slide-nav button.active .nav-food { background: rgba(255,255,255,.45); }
+
+.nav-copy {
+  display: grid;
+  gap: 1px;
+  font-weight: 900;
+  line-height: 1.06;
+}
+
+.nav-copy small {
+  color: inherit;
+  opacity: .6;
+  font-size: .66rem;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  display: grid;
+  gap: 4px;
+  border-top: 1px dashed rgba(247,239,215,.22);
+  color: #d9c9a7;
+  font-size: .76rem;
+}
+
+.presentation {
+  min-width: 0;
+  padding: 18px 22px 22px;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  gap: 13px;
+}
+
+.topbar {
+  position: sticky;
+  top: 10px;
+  z-index: 10;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid #5f422c;
+  border-radius: 15px;
+  background: rgba(255,248,231,.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 18px rgba(67,38,18,.14);
+}
+
+.icon-btn,
+.ghost-btn,
+.sound-btn,
+.control-btn {
+  padding: 9px 13px;
+  border: 2px solid #6d4d34;
+  border-radius: 12px;
+  color: #35271d;
+  background: #fff8e7;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #c8a174;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+
+.icon-btn:hover,
+.ghost-btn:hover,
+.sound-btn:hover,
+.control-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #c8a174;
+}
+
+.progress-wrap {
+  flex: 1;
+  min-width: 90px;
+}
+
+.progress-label {
+  display: block;
+  margin-bottom: 3px;
+  color: #6d503b;
+  font-family: "Patrick Hand", cursive;
+  font-size: .82rem;
+}
+
+.progress-track {
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid #d5bd92;
+  border-radius: 99px;
+  background: #ecddbc;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #4e8d62 0 40px, #e0aa35 40px 80px, #d9533c 80px 120px);
+  background-size: 120px 100%;
+  animation: serviceBar 5s linear infinite;
+}
+
+.slide-count {
+  min-width: 46px;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+}
+
+.sound-btn {
+  min-width: 112px;
+  border-color: #97772f;
+  background: #f5df8d;
+}
+
+.sound-btn.muted {
+  color: #78695f;
+  border-color: #a39484;
+  background: #e7ddd1;
+  box-shadow: none;
+}
+
+/* ---------- SLIDES ---------- */
+
+.slide-stage { min-width: 0; overflow: visible; }
+
+.slide {
+  min-height: calc(100vh - 164px);
+  position: relative;
+  border-radius: 24px;
+  animation: orderIn .45s ease both;
+}
+
+.wood-board-slide {
+  padding: clamp(24px, 3vw, 40px);
+  border: 5px solid #52351f;
+  color: var(--chalk);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 39px),
+    linear-gradient(145deg, #19463a, #0f3028);
+  box-shadow: var(--shadow), inset 0 0 0 2px rgba(255,255,255,.03);
+}
+
+.wood-board-slide::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(248,236,201,.13);
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.slide-header {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin-bottom: 20px;
+}
+
+.paper-label {
+  display: inline-block;
+  padding: 5px 12px;
+  margin-bottom: 8px;
+  color: #302418;
+  background: #f2d06e;
+  box-shadow: 0 5px 0 #a97527;
+  transform: rotate(-1deg);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.03rem;
+  font-weight: 700;
+}
+
+.slide-header h2,
+.closing-food-slide h2 {
+  margin: 0;
+  color: #fff6dc;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(2rem, 4.6vw, 4.25rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+}
+
+.slide-header p {
+  margin: 8px 0 0;
+  max-width: 920px;
+  color: #d9cbaa;
+  font-size: clamp(.98rem, 1.5vw, 1.16rem);
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+/* ---------- HERO / MENU BOARD ---------- */
+
+.hero-bento {
+  padding: clamp(24px, 3.5vw, 44px);
+  border: 5px solid #54351f;
+  background:
+    linear-gradient(rgba(255,250,235,.95), rgba(241,221,184,.95)),
+    repeating-linear-gradient(90deg, transparent 0 54px, rgba(94,54,28,.05) 54px 55px);
+  box-shadow: var(--shadow);
+}
+
+.kitchen-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(420px, 1.15fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.kitchen-copy {
+  padding: 12px 4px 12px 10px;
+}
+
+.open-sign {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  color: white;
+  background: #d94c38;
+  font-family: "Fredoka", sans-serif;
+  font-size: .78rem;
+  letter-spacing: .1em;
+}
+
+.hero-kicker {
+  margin: 0 0 5px;
+  color: #7b4a32;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.22rem;
+}
+
+.kitchen-copy h2 {
+  margin: 0;
+  color: #17352d;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  line-height: .82;
+  letter-spacing: -.06em;
+}
+
+.kitchen-copy h3 {
+  margin: 14px 0 0;
+  max-width: 560px;
+  color: #5d3c2a;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1.25rem, 2.4vw, 2rem);
+  line-height: 1.05;
+}
+
+.meeting-date {
+  display: inline-block;
+  margin-top: 13px;
+  padding: 7px 12px;
+  border: 2px dashed #ae8654;
+  background: #fff9eb;
+  font-weight: 900;
+}
+
+.chef-note {
+  margin-top: 17px;
+  max-width: 520px;
+  padding: 11px 13px;
+  border-left: 5px solid #e0aa35;
+  background: #fff8e5;
+  color: #5b402d;
+  box-shadow: var(--paper-shadow);
+  transform: rotate(-.5deg);
+}
+
+.special-board {
+  padding: 20px;
+  border: 5px solid #54351f;
+  border-radius: 20px;
+  color: var(--chalk);
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 38px),
+    linear-gradient(145deg, #18483b, #0e2e26);
+  box-shadow: 0 20px 30px rgba(45,27,14,.22), inset 0 0 0 2px rgba(255,255,255,.03);
+  transform: rotate(.4deg);
+}
+
+.board-pin {
+  display: table;
+  margin: 0 auto 14px;
+  padding: 5px 13px;
+  color: #2c2218;
+  background: #f2d06e;
+  box-shadow: 0 5px 0 #a97527;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.25rem;
+  font-weight: 700;
+  transform: rotate(-1deg);
+}
+
+.menu-shortcut {
+  width: 100%;
+  padding: 10px 10px;
+  border: 0;
+  border-bottom: 1px dashed rgba(248,239,213,.22);
+  display: grid;
+  grid-template-columns: 35px 38px 1fr 22px;
+  gap: 9px;
+  align-items: center;
+  color: #f6eed5;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .16s ease, background .16s ease;
+}
+
+.menu-shortcut:last-child { border-bottom: 0; }
+
+.menu-shortcut:hover,
+.menu-shortcut:focus-visible {
+  outline: none;
+  transform: translateX(7px);
+  background: rgba(255,255,255,.06);
+}
+
+.menu-number {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #2c2218;
+  background: #f2d06e;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+}
+
+.menu-icon { font-size: 1.3rem; }
+
+.menu-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.menu-copy strong {
+  font-family: "Fredoka", sans-serif;
+  font-size: 1rem;
+}
+
+.menu-copy small {
+  color: #cfc1a2;
+  font-size: .74rem;
+}
+
+.menu-arrow {
+  color: #f2d06e;
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.hero-foot {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  color: #684632;
+  font-weight: 800;
+}
+
+.napkin-copy {
+  padding: 7px 10px;
+  border: 1px dashed #9d7753;
+  background: #fff7e6;
+  font-family: "Patrick Hand", cursive;
+  transform: rotate(-.8deg);
+}
+
+/* ---------- SUMMARY ---------- */
+
+.red-tray {
+  position: relative;
+  z-index: 1;
+  padding: 13px;
+  border: 3px solid #71503a;
+  border-radius: 18px;
+  background: rgba(255,255,255,.035);
+}
+
+.summary-tray {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stat-food-card {
+  min-height: 152px;
+  padding: 14px 11px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  text-align: center;
+  border: 2px solid #dac294;
+  border-radius: 12px;
+  color: #382b20;
+  background:
+    repeating-linear-gradient(0deg, #fffaf0 0 27px, #ead9b9 28px 29px);
+  box-shadow: 0 8px 0 #a27d4f;
+  transition: transform .16s ease;
+}
+
+.stat-food-card:hover { transform: translateY(-6px) rotate(-.5deg); }
+
+.stat-food { font-size: 2.25rem; }
+
+.stat-food-card strong {
+  margin-top: 4px;
+  font-family: "Fredoka", sans-serif;
+  font-size: 2.35rem;
+  line-height: .95;
+}
+
+.stat-food-card span {
+  margin-top: 5px;
+  font-size: .82rem;
+  font-weight: 900;
+  line-height: 1.06;
+}
+
+.tone-success strong { color: #3b8451; }
+.tone-warning strong { color: #bd762e; }
+.tone-info strong { color: #4a839b; }
+.tone-purple strong { color: #765c91; }
+
+.recipe-card {
+  position: relative;
+  z-index: 1;
+  margin-top: 17px;
+  padding: 20px 23px;
+  border: 2px solid #dcc596;
+  color: #453326;
+  background:
+    repeating-linear-gradient(0deg, #fffaf0 0 29px, #ead9b9 30px 31px);
+  box-shadow: var(--paper-shadow);
+  transform: rotate(.15deg);
+}
+
+.recipe-card::before {
+  content: "CHEF'S NOTES";
+  position: absolute;
+  right: 18px;
+  top: -13px;
+  padding: 4px 10px;
+  color: #302418;
+  background: #f2d06e;
+  box-shadow: 0 4px 0 #a97527;
+  font-family: "Patrick Hand", cursive;
+  font-size: .86rem;
+  font-weight: 700;
+  transform: rotate(2deg);
+}
+
+.recipe-card h3 {
+  margin: 0;
+  color: #17352d;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.75rem;
+}
+
+.recipe-pin { display: none; }
+
+/* ---------- CARDS ---------- */
+
+.food-card-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+}
+
+.food-card-grid.single { grid-template-columns: 1fr; }
+
+.food-card {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #d5bb8e;
+  border-radius: 11px;
+  color: #3d2e22;
+  background: #fff9eb;
+  box-shadow: 0 9px 0 #9d774d, var(--paper-shadow);
+  transition: transform .17s ease, box-shadow .17s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-6px) rotate(-.25deg);
+  box-shadow: 0 14px 0 #9d774d, 0 22px 28px rgba(0,0,0,.15);
+}
+
+.food-card-top {
+  min-height: 84px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 11px;
+  align-items: center;
+  border-bottom: 2px dashed #ddc797;
+  background: #fff3d4;
+}
+
+.food-icon-bowl {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d8bd8c;
+  border-radius: 50%;
+  background: white;
+  font-size: 2.15rem;
+}
+
+.food-card-title h3 {
+  margin: 0 0 6px;
+  color: #17352d;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.05;
+}
+
+.food-card-body { padding: 3px 14px 15px; }
+
+.card-corner {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff7e3;
+  background: #d94c38;
+}
+
+/* ---------- LISTS / BADGES ---------- */
+
+.clean-list {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 23px;
+  color: inherit;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.clean-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #4d9761;
+  font-weight: 1000;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: rgba(255,255,255,.65);
+  font-size: .68rem;
+  font-weight: 1000;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge.success { color: #3d8451; background: #e8f3e8; }
+.badge.warning { color: #b66d25; background: #fff0ce; }
+.badge.info { color: #4e8296; background: #e6f2f5; }
+.badge.purple { color: #725889; background: #efe9f7; }
+.badge.neutral { color: #74665a; background: #eee7de; }
+
+/* ---------- TIMELINE / KITCHEN CHECK ---------- */
+
+.serving-line {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+}
+
+.serving-step {
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 66px 42px 1fr;
+  gap: 12px;
+  align-items: center;
+  border: 2px solid #d7bf91;
+  border-radius: 10px;
+  color: #3e3024;
+  background:
+    repeating-linear-gradient(0deg, #fffaf0 0 27px, #ead9b9 28px 29px);
+  box-shadow: 0 8px 0 #9c774e;
+  transition: transform .16s ease;
+}
+
+.serving-step:hover { transform: translateX(7px); }
+
+.serving-food {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #d8bd8c;
+  border-radius: 50%;
+  background: white;
+  font-size: 2.15rem;
+}
+
+.serving-number {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #2c241a;
+  background: #f2d06e;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+}
+
+.timeline-title-row {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.timeline-title-row h3,
+.serving-copy h3,
+.ticket-content h3 {
+  margin: 0;
+  color: #17352d;
+  font-family: "Fredoka", sans-serif;
+  font-size: 1.08rem;
+}
+
+.serving-copy p {
+  margin: 5px 0 0;
+  color: #5f4c3e;
+  line-height: 1.46;
+  font-weight: 700;
+}
+
+/* ---------- TABLE / RECEIPT ---------- */
+
+.menu-table-wrap {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 2px solid #d4bc90;
+  border-radius: 10px;
+  color: #3d2f24;
+  background: #fffaf0;
+  box-shadow: 0 10px 0 #9c774e, var(--paper-shadow);
+}
+
+.menu-table-title {
+  padding: 10px 15px;
+  color: #2e241b;
+  background: #f2d06e;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.table-scroll { overflow-x: auto; }
+
+table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px 14px;
+  border-bottom: 1px dashed #d7bf91;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.4;
+}
+
+th {
+  color: #17352d;
+  background: #fff1cf;
+  font-family: "Fredoka", sans-serif;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+td { font-weight: 700; }
+
+tbody tr:hover td { background: #fff4db; }
+
+.row-food {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 8px;
+  border: 2px solid #d9bf90;
+  border-radius: 50%;
+  background: white;
+  vertical-align: middle;
+}
+
+/* ---------- ACTION TICKETS ---------- */
+
+.ticket-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr));
+  gap: 13px;
+}
+
+.order-ticket {
+  position: relative;
+  min-height: 140px;
+  padding: 14px 14px 14px 61px;
+  border: 2px solid #d2b88b;
+  border-radius: 7px;
+  color: #3e3024;
+  background:
+    repeating-linear-gradient(0deg, #fffaf0 0 26px, #ead9b9 27px 28px);
+  box-shadow: 0 9px 0 #9b764d, var(--paper-shadow);
+  transform: rotate(-.25deg);
+  transition: transform .16s ease;
+}
+
+.order-ticket:nth-child(even) { transform: rotate(.25deg); }
+.order-ticket:hover { transform: translateY(-5px) rotate(0); }
+
+.order-ticket::before {
+  content: "";
+  position: absolute;
+  left: 48px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed #e2a49a;
+}
+
+.ticket-number {
+  position: absolute;
+  left: 10px;
+  top: 12px;
+  color: #c94d38;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.65rem;
+}
+
+.ticket-content h3 { padding-right: 92px; }
+
+.ticket-meta {
+  margin-top: 11px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  color: #665142;
+  font-size: .82rem;
+}
+
+.order-ticket > .badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+/* ---------- CONTROLS ---------- */
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.control-btn.primary {
+  color: #2e241b;
+  border-color: #9c7424;
+  background: #f2d06e;
+}
+
+.control-btn:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+
+/* ---------- CLOSING ---------- */
+
+.closing-food-slide {
+  min-height: calc(100vh - 164px);
+  padding: clamp(30px, 5vw, 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 5px solid #54351f;
+  color: #31251c;
+  background: linear-gradient(#fff8e7, #ecd5aa);
+  box-shadow: var(--shadow);
+}
+
+.closing-food-slide h2 { color: #17352d; }
+
+.dessert-plate {
+  width: 170px;
+  height: 170px;
+  margin-bottom: 10px;
+  display: grid;
+  place-items: center;
+  border: 12px solid #f2dfb7;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 13px 20px rgba(62,36,17,.18);
+  font-size: 5.5rem;
+  animation: dessertFloat 4s ease-in-out infinite;
+}
+
+.closing-subtitle {
+  color: #6e513c;
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.closing-note {
+  max-width: 820px;
+  margin-top: 14px;
+  padding: 17px 20px;
+  text-align: left;
+  border: 2px solid #d7bd8d;
+  background:
+    repeating-linear-gradient(0deg, #fffaf0 0 28px, #ead9b9 29px 30px);
+  box-shadow: var(--paper-shadow);
+}
+
+.closing-note h3 {
+  margin: 0;
+  color: #17352d;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.5rem;
+}
+
+.thank-you-sticker {
+  margin-top: 18px;
+  padding: 8px 14px;
+  color: #2d2419;
+  background: #f2d06e;
+  box-shadow: 0 6px 0 #a97527;
+  transform: rotate(-2deg);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.35rem;
+}
+
+/* ---------- ANIMATION ---------- */
+
+@keyframes clocheFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes ticketExit {
+  to { opacity: 0; transform: translateY(-35px) scale(.92) rotate(-1deg); }
+}
+
+@keyframes serviceReveal {
+  from { opacity: 0; transform: scale(.97); filter: blur(6px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+
+@keyframes orderIn {
+  from { opacity: 0; transform: translateY(14px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes dessertFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes serviceBar {
+  from { background-position: 0 0; }
+  to { background-position: 120px 0; }
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1100px) {
+  .deck-shell { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    left: 0;
+    width: 288px;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0 22px 22px 0;
+  }
+
+  .sidebar.hidden {
+    margin-left: 0;
+    transform: translateX(-100%);
+  }
+
+  .presentation { padding: 14px; }
+
+  .kitchen-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .table-prop { display: none; }
+
+  .topbar { flex-wrap: wrap; }
+  .progress-wrap { order: 3; flex-basis: 100%; }
+  .sound-btn { min-width: 102px; padding-inline: 9px; }
+  .ghost-btn { margin-left: auto; }
+
+  .hero-bento,
+  .wood-board-slide {
+    padding: 20px;
+  }
+
+  .kitchen-copy h2 {
+    font-size: clamp(3.2rem, 18vw, 5.6rem);
+  }
+
+  .special-board { padding: 14px; }
+
+  .menu-shortcut {
+    grid-template-columns: 31px 32px 1fr 18px;
+    padding-inline: 5px;
+  }
+
+  .summary-tray { grid-template-columns: 1fr 1fr; }
+
+  .food-card-grid,
+  .ticket-grid { grid-template-columns: 1fr; }
+
+  .serving-step {
+    grid-template-columns: 54px 34px 1fr;
+    padding: 10px;
+  }
+
+  .serving-food {
+    width: 50px;
+    height: 50px;
+    font-size: 1.85rem;
+  }
+
+  .ticket-meta { grid-template-columns: 1fr; }
+
+  .controls {
+    position: sticky;
+    bottom: 8px;
+    z-index: 12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    color: black;
+    background: white;
+  }
+
+  body::before,
+  .table-prop,
+  .start-screen,
+  .sidebar,
+  .topbar,
+  .controls {
+    display: none !important;
+  }
+
+  .deck-shell,
+  .presentation {
+    display: block;
+    padding: 0;
+  }
+
+  .slide {
+    min-height: auto;
+    page-break-after: always;
+    border: 0;
+    box-shadow: none;
+    animation: none;
+  }
+
+  .hero-bento,
+  .wood-board-slide,
+  .closing-food-slide {
+    color: black;
+    background: white;
+  }
+
+  .slide-header h2,
+  .slide-header p,
+  .closing-food-slide h2 {
+    color: black !important;
+  }
+}
+
+/* December Christmas theme */
+:root{--board:#123f36;--board-deep:#092a23;--chalk:#fff6e7;--paper:#fffaf3;--red:#b72d40;--mustard:#e8bb68;--shadow:0 20px 45px #071e2252}
+body{background:radial-gradient(circle at 14% 12%,#fbf7ec 0 2px,transparent 3px),radial-gradient(circle at 80% 65%,#fff8dc 0 2px,transparent 3px),linear-gradient(140deg,#102e30,#214b43 55%,#0d2928);background-size:85px 85px,113px 113px,auto;background-attachment:fixed}
+body::before{opacity:.22;background:radial-gradient(circle,#fff 1px,transparent 2px);background-size:45px 45px;z-index:0}
+.start-screen{background:radial-gradient(ellipse at top,#346450,#102e2b 70%)}
+.start-kitchen-card{background:linear-gradient(155deg,#a8273a,#681b2c);border:3px solid #ebc778;border-radius:26px}
+.start-sign,.start-presentation-btn{background:#f5d68e;color:#452825}
+.start-cloche{font-size:clamp(5rem,12vw,9rem)}
+.sidebar{background:linear-gradient(155deg,#123e35,#0b2924);border:2px solid #d5ad64}
+.sidebar-note{background:#a8273a;color:#fff8ed;box-shadow:0 5px 0 #711b2a}
+.brand-mark{background:#f6deb0;box-shadow:0 5px 0 #ab7a36}
+.slide-nav button.active{background:#f6d78e;color:#32241c;border-color:#f6d78e}
+.topbar{background:#fff8eb;border:2px solid #d7b36c}
+.progress-bar{background:repeating-linear-gradient(90deg,#b72d40 0 30px,#f1d38b 30px 60px,#28664e 60px 90px)}
+.hero-bento,.closing-food-slide{background:radial-gradient(circle at 90% 8%,#f6e2b5,transparent 33%),linear-gradient(145deg,#fffaf0,#f1e4c9);border:3px solid #d8b46a}
+.special-board,.wood-board-slide{background:linear-gradient(145deg,#15463b,#092e28);border:3px solid #d6af62}
+.open-sign,.card-corner{background:#b72d40}
+.board-pin,.paper-label,.menu-number,.thank-you-sticker{background:#eac67e;color:#3a271c;box-shadow:0 4px 0 #a17b43}
+.slide-header h2{font-size:clamp(1.9rem,3.3vw,3.25rem)}
+.slide-header p{font-size:1rem}
+.food-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.food-card{background:#fffaf1;border:1px solid #e0c28d;box-shadow:0 6px 0 #957749}
+.food-card-top{background:#f5e4bf;min-height:68px}
+.food-icon-bowl{width:48px;height:48px;font-size:1.7rem}
+.food-card-title h3{font-size:1.13rem}
+.food-card-body{padding:3px 14px 18px}
+.clean-list{gap:6px}
+.clean-list li{font-weight:700;font-size:clamp(.87rem,1.1vw,1.04rem)}
+.recipe-card::before{content:"DECEMBER NOTES"}
+.recipe-card{background:#fffaf0;transform:none}
+.stat-food-card strong{font-size:clamp(1.4rem,2.5vw,2.3rem)}
+.prop-lemon,.prop-leaf{display:none}
+.prop-napkin{background:repeating-linear-gradient(45deg,#b72d40 0 12px,#f4dc9d 12px 24px,#28664e 24px 36px)}
+.photo-gallery{margin-top:15px;padding:10px;border:1px dashed #c7aa73;border-radius:10px;background:#f8edda;color:#362a20}
+.wood-board-slide>.photo-gallery{padding:14px;margin-top:15px}
+.photo-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.77rem;font-weight:800;margin-bottom:8px}
+.photo-add,.photo-global{display:inline-block;border:1px solid #ba9658;background:#fff5df;color:#3d3325;padding:6px 9px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:900}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.photo-slot{min-height:95px;aspect-ratio:4/3;border:1px solid #d4b781;border-radius:7px;overflow:hidden;background:#fff9ed;color:#786145;cursor:pointer;display:grid;place-items:center;padding:0}
+.photo-slot img{width:100%;height:100%;object-fit:contain;display:block;background:#182d27}
+.wood-board-slide>.photo-gallery .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wood-board-slide>.photo-gallery .photo-slot{aspect-ratio:2.05}
+.gallery-intro{margin-top:0;padding:12px 18px}
+#photoModal{border:2px solid #dfbb76;border-radius:12px;background:#122c26;padding:12px;max-width:94vw;max-height:94vh}
+#photoModal::backdrop{background:#000c}
+#photoModal img{display:block;max-height:85vh;max-width:88vw;object-fit:contain}
+#photoModal button{display:block;margin:0 0 7px auto;background:#f4d48c;border:0;padding:6px 12px;border-radius:6px;cursor:pointer}
+.season-chart{background:#fff7e8;color:#322a20;border-radius:12px;padding:14px;margin-bottom:12px;display:grid;gap:11px}
+.chart-row{display:grid;grid-template-columns:150px 1fr 75px 60px;align-items:center;gap:12px;font-size:.9rem;font-weight:800}
+.chart-track{height:20px;border-radius:10px;background:#e9dcc4;overflow:hidden}
+.chart-track>div{height:100%;background:linear-gradient(90deg,#28664e,#b72d40);border-radius:10px}
+.chart-row small{font-weight:700;color:#695c48}
+.season-chart+ .menu-table-wrap table{min-width:520px}
+.slide-stage .serving-step .badge{white-space:normal}
+@media(max-width:720px){.chart-row{grid-template-columns:95px 1fr 52px;gap:5px;font-size:.75rem}.chart-row small{display:none}.wood-board-slide>.photo-gallery .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-tools{flex-wrap:wrap}.hero-foot{flex-wrap:wrap}}
+@media print{.photo-tools,.photo-global,#photoModal{display:none!important}}
+
+</style>
+</head>
+<body class="presentation-locked">
+  <div class="start-screen" id="startScreen" role="dialog" aria-modal="true" aria-label="Start presentation">
+    <div class="start-kitchen-card">
+      <div class="start-sign">MOUNTAIN TORQ · DECEMBER HOD</div>
+      <div class="start-cloche" aria-hidden="true">🎄</div>
+      <button class="start-presentation-btn" id="startPresentation" type="button">
+        <span>START CHRISTMAS BRIEFING</span>
+        <small>3 December 2026</small>
+      </button>
+    </div>
+  </div>
+
+  <div class="table-prop prop-lemon" aria-hidden="true">🍋</div>
+  <div class="table-prop prop-leaf" aria-hidden="true">🌿</div>
+  <div class="table-prop prop-napkin" aria-hidden="true"></div>
+
+  <div class="deck-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">🎄</div>
+        <div>
+          <p class="brand-kicker">Christmas HOD</p>
+          <h1 id="deckTitleSide">IT Update</h1>
+        </div>
+      </div>
+
+      <div class="sidebar-note">December updates.<br><strong>Season’s greetings!</strong> ⭐</div>
+
+      <nav id="slideNav" class="slide-nav" aria-label="Slide navigation"></nav>
+
+      <div class="sidebar-footer">
+        <span id="preparedBy"></span>
+        <span id="reportDate"></span>
+      </div>
+    </aside>
+
+    <main class="presentation">
+      <div class="topbar">
+        <button class="icon-btn" id="toggleSidebar" title="Toggle menu">☰ Menu</button>
+        <div class="progress-wrap">
+          <span class="progress-label">Briefing progress</span>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+        <div class="slide-count"><span id="currentSlide">1</span>/<span id="totalSlides">1</span></div>
+        <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true" title="Turn presentation sounds on or off">🔊 Sound On</button>
+        <label class="photo-global" title="Choose original local files using their filenames. No images are uploaded.">📷 Load photos<input type="file" id="allPhotos" accept="image/*" multiple hidden></label>
+        <button class="ghost-btn" onclick="window.print()">🧾 Print / PDF</button>
+      </div>
+
+      <section id="slideStage" class="slide-stage" aria-live="polite"></section>
+
+      <div class="controls">
+        <button id="prevBtn" class="control-btn">← Previous slide</button>
+        <button id="nextBtn" class="control-btn primary">Next slide →</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="photoModal"><button type="button">Close ×</button><img alt="Enlarged local photo"></dialog>
+  <script>
+/* December HOD | 30 Oct – 2 Dec 2026 */
+const deckData = {
+  "title": "IT Update & Progress",
+  "subtitle": "December HOD briefing",
+  "preparedBy": "Prepared by: IT Department",
+  "reportDate": "HOD Meeting: 3 December 2026",
+  "company": "Mountain Torq Sdn. Bhd.",
+  "slides": [
+    {
+      "type": "hero",
+      "label": "Cover",
+      "title": "IT Update & Progress",
+      "eyebrow": "December HOD",
+      "subtitle": "30 October – 2 December 2026",
+      "chips": []
+    },
+    {
+      "type": "summary",
+      "label": "Overview",
+      "title": "December IT Overview",
+      "subtitle": "Reporting period: 30 October – 2 December 2026",
+      "stats": [
+        {
+          "value": "80%",
+          "label": "KK preventive maintenance",
+          "tone": "warning"
+        },
+        {
+          "value": "100%",
+          "label": "KP & PH maintenance",
+          "tone": "success"
+        },
+        {
+          "value": "0",
+          "label": "Major Trend Micro risks reported",
+          "tone": "success"
+        },
+        {
+          "value": "RM1,076",
+          "label": "Approved RAM purchase",
+          "tone": "info"
+        },
+        {
+          "value": "50 GB",
+          "label": "PH priority data allocation",
+          "tone": "purple"
+        }
+      ],
+      "highlights": [
+        "KP internet monitoring completed; Unifi is slightly faster overall.",
+        "PH Starlink investigation completed; improved monitoring proposed.",
+        "MT-OMS prototype developed; item movement history requires amendment.",
+        "PHP2Shell vendor review updated: ABSS and SQL not affected, as reported.",
+        "Website launch awaits further instruction; PH CCTV remains KIV."
+      ]
+    },
+    {
+      "type": "timeline",
+      "label": "Maintenance",
+      "title": "Preventive Maintenance",
+      "subtitle": "Progress by location",
+      "items": [
+        {
+          "title": "KK Office",
+          "tag": "80% Complete",
+          "details": "Awaiting Eizzat to continue Accounts-side computers, network equipment and security checks."
+        },
+        {
+          "title": "Kinabalu Park",
+          "tag": "100% Complete",
+          "details": "Previously completed."
+        },
+        {
+          "title": "Pendant Hut",
+          "tag": "100% Complete",
+          "details": "Previously completed."
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "KP Internet",
+      "title": "KP U Mobile vs Unifi",
+      "subtitle": "Final monitoring findings",
+      "cards": [
+        {
+          "title": "U Mobile",
+          "status": "Monitoring completed",
+          "tone": "info",
+          "details": [
+            "More stable in the previous October monitoring period.",
+            "Overall speed slightly lower than Unifi."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Unifi",
+          "status": "Monitoring completed",
+          "tone": "info",
+          "details": [
+            "Slightly faster overall than the mobile connection.",
+            "KP Unifi is less stable than KK Office Unifi."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Recommendation",
+          "status": "For consideration",
+          "tone": "warning",
+          "details": [
+            "Prioritise operational stability when deciding the primary connection.",
+            "No final primary/backup change confirmed."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
+      "type": "starlink",
+      "label": "PH Starlink",
+      "title": "PH Starlink Data Usage",
+      "subtitle": "50 GB priority data · investigation findings as of 1 December 2026",
+      "periods": [
+        [
+          "16 Aug – 15 Sept",
+          "18 Aug",
+          3,
+          167,
+          61.3
+        ],
+        [
+          "16 Sept – 15 Oct",
+          "20 Sept",
+          5,
+          135,
+          46.7
+        ],
+        [
+          "16 Oct – 15 Nov",
+          "20 Oct",
+          5,
+          151,
+          33.7
+        ],
+        [
+          "16 Nov – 15 Dec",
+          "23 Nov",
+          8,
+          73,
+          16.85
+        ]
+      ],
+      "notes": [
+        "November cycle: 50 GB depleted on 23 November, after 8 calendar days.",
+        "Dropbox was a significant contributor. In the investigated records, 31.86 GB of 39.68 GB on the OIC laptop was attributed to Dropbox (80.3%).",
+        "Dropbox upload figures alone do not establish the overall cause; the exact reason for priority data depletion remains unconfirmed.",
+        "Current cycle totals are partial, through 1 December."
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "PH Network",
+      "title": "PH Network Equipment Proposal",
+      "subtitle": "Improve visibility of device and application data usage",
+      "cards": [
+        {
+          "title": "Existing: TP-Link TL-ER6020",
+          "status": "Current",
+          "tone": "neutral",
+          "details": [
+            "Limited device/application usage visibility and historical reporting."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Proposed: UniFi Cloud Gateway Max",
+          "status": "Proposed",
+          "tone": "warning",
+          "details": [
+            "More detailed device and application traffic monitoring.",
+            "Centralised management and improved historical visibility."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Estimated overall budget",
+          "status": "RM2,500",
+          "tone": "warning",
+          "details": [
+            "For Management consideration; purchase not confirmed."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "M365 Review",
+      "title": "Microsoft 365 & Email Hosting",
+      "subtitle": "Proposed arrangements; no migration decision confirmed",
+      "cards": [
+        {
+          "title": "Microsoft 365",
+          "status": "Recommendation",
+          "tone": "info",
+          "details": [
+            "Retain licences for Madam, Fae and RSVN based on usage.",
+            "Continue using Microsoft Teams for meetings."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Shared storage",
+          "status": "Recommendation",
+          "tone": "info",
+          "details": [
+            "Consider NAS for shared storage and remote access.",
+            "Preventive maintenance every six months."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "label": "MT-OMS",
+      "title": "MT-OMS · Accounts System",
+      "subtitle": "Prototype developed · amendment required",
+      "details": [
+        "Developed based on the workflow discussed with Accounts.",
+        "Amendment: track each individual item's movement and history.",
+        "Offline demonstration only; figures shown are demo data, not actual operational records."
+      ],
+      "photos": [
+        "Screenshot 2026-12-03 085302.png",
+        "Screenshot 2026-12-03 085613.png",
+        "Screenshot 2026-12-03 085626.png",
+        "Screenshot 2026-12-03 085639.png",
+        "Screenshot 2026-12-03 085650.png"
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Security",
+      "title": "IT Security Update",
+      "subtitle": "PHP2Shell review and Trend Micro monitoring",
+      "cards": [
+        {
+          "title": "PHP2Shell review",
+          "status": "Updated / closed",
+          "tone": "success",
+          "details": [
+            "ABSS and SQL reported not affected by PHP2Shell.",
+            "Previously reviewed internal systems and relevant vendors had no identified direct PHP2Shell exposure, within the scope reviewed."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Trend Micro",
+          "status": "Monitoring",
+          "tone": "success",
+          "details": [
+            "No major security risk reported since the last HOD meeting."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Project Status",
+      "title": "Website & CCTV",
+      "subtitle": "Current status only",
+      "cards": [
+        {
+          "title": "Company website launch",
+          "status": "Pending",
+          "tone": "warning",
+          "details": [
+            "Awaiting further instruction."
+          ],
+          "photos": []
+        },
+        {
+          "title": "PH CCTV installation",
+          "status": "KIV",
+          "tone": "neutral",
+          "details": [
+            "No further installation update."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Support 01–02",
+      "title": "IT Support · 01–02",
+      "subtitle": "Service continuity and PC maintenance",
+      "cards": [
+        {
+          "title": "01 · Microsoft 365 outage",
+          "status": "Resolved",
+          "tone": "success",
+          "details": [
+            "Limited disruption; Outlook email routing via IPServerOne with local POP3 storage.",
+            "Teams sign-in and Outlook send/receive issues reported by two users; both resolved."
+          ],
+          "photos": [
+            "image(20261203-011547).png"
+          ]
+        },
+        {
+          "title": "02 · Asuzerita's PC boot issue",
+          "status": "Resolved",
+          "tone": "success",
+          "details": [
+            "SSD health checked (97%); cleared CMOS and tested RAM individually.",
+            "PC boot restored; OCCT stability test conducted."
+          ],
+          "photos": [
+            "image(20261203-011637).png",
+            "image(20261203-011642).png",
+            "image(20261203-011647).png",
+            "image(20261203-011652).png"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Support 03–04",
+      "title": "IT Support · 03–04",
+      "subtitle": "Hardware purchase and user assistance",
+      "cards": [
+        {
+          "title": "03 · RAM purchase",
+          "status": "Approved / inventory updated",
+          "tone": "success",
+          "details": [
+            "Four 8 GB DDR4 RAM sticks approved at RM269 each (RM1,076 total).",
+            "Upgrade recommended for older KP and KK computers to improve multitasking."
+          ],
+          "photos": []
+        },
+        {
+          "title": "04 · Teams login (16 Nov)",
+          "status": "Completed",
+          "tone": "success",
+          "details": [
+            "Carmella (MT-RSVN-04): access restored and functionality verified.",
+            "May overlap with the outage report; not counted as a separate unique incident."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Support 05–06",
+      "title": "IT Support · 05–06",
+      "subtitle": "Monitor and printer service",
+      "cards": [
+        {
+          "title": "05 · KP monitor replacement (16 Nov)",
+          "status": "Replaced / diagnosis ongoing",
+          "tone": "warning",
+          "details": [
+            "Faulty Philips monitor replaced with AOC monitor from KP-04.",
+            "Philips returned to KK with help from Ros and Pam; diagnosis ongoing."
+          ],
+          "photos": [
+            "image(20261203-012354).png",
+            "image(20261203-012359).png"
+          ]
+        },
+        {
+          "title": "06 · Accounts printer (19–20 Nov)",
+          "status": "Resolved",
+          "tone": "success",
+          "details": [
+            "Faded printing reported on DocuCentre S2520.",
+            "Capital arranged technician; toner replaced and print quality restored."
+          ],
+          "photos": [
+            "image(20261203-012926).png",
+            "image(20261203-013011).png"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Support 07–08",
+      "title": "IT Support · 07–08",
+      "subtitle": "Connectivity and printer monitoring",
+      "cards": [
+        {
+          "title": "07 · Starlink router (23 Nov)",
+          "status": "Resolved",
+          "tone": "success",
+          "details": [
+            "Direct Starlink connection working; router had no internet.",
+            "John restarted the router and connectivity was restored."
+          ],
+          "photos": []
+        },
+        {
+          "title": "08 · Printer meter reading (26 Nov)",
+          "status": "Completed",
+          "tone": "success",
+          "details": [
+            "Capital completed remote meter reading setup; printing normal.",
+            "Technician reminded to notify IT before future visits."
+          ],
+          "photos": [
+            "image(20261203-013253).png"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cards",
+      "label": "Support 09–10",
+      "title": "IT Support · 09–10",
+      "subtitle": "Computer hardware repairs",
+      "cards": [
+        {
+          "title": "09 · Vince's intermittent HDD (26 Nov)",
+          "status": "Completed / monitoring",
+          "tone": "success",
+          "details": [
+            "Spare PSU installed; D: drive and Outlook access restored.",
+            "Email send/receive tests successful."
+          ],
+          "photos": [
+            "image(20261203-013328).png",
+            "image(20261203-013331).png",
+            "image(20261203-013334).png",
+            "image(20261203-013341).png"
+          ]
+        },
+        {
+          "title": "10 · Ferdinand's RAM (27 Nov report)",
+          "status": "Completed",
+          "tone": "success",
+          "details": [
+            "MT-KK-03 upgraded from 8 GB to 16 GB DDR4.",
+            "Idle memory utilisation approximately 62% → 28%; no instability during testing."
+          ],
+          "photos": [
+            "image(20261203-013451).png",
+            "image(20261203-013443).png",
+            "image(20261203-013435).png"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "closing",
+      "label": "Closing",
+      "title": "Merry Christmas & Thank You!",
+      "subtitle": "Mountain Torq · IT Department",
+      "notes": [
+        "Wishing everyone a joyful festive season and a smooth December."
+      ]
+    }
+  ]
+};
+
+</script>
+  <script>
+let currentIndex = 0;
+
+const stage = document.getElementById("slideStage");
+const nav = document.getElementById("slideNav");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const currentSlide = document.getElementById("currentSlide");
+const totalSlides = document.getElementById("totalSlides");
+const progressBar = document.getElementById("progressBar");
+const deckTitleSide = document.getElementById("deckTitleSide");
+const preparedBy = document.getElementById("preparedBy");
+const reportDate = document.getElementById("reportDate");
+const toggleSidebar = document.getElementById("toggleSidebar");
+const soundToggle = document.getElementById("soundToggle");
+const startScreen = document.getElementById("startScreen");
+const startPresentation = document.getElementById("startPresentation");
+const sidebar = document.getElementById("sidebar");
+const visibleSlides = deckData.slides.filter(slide => !slide.hidden);
+
+let audioContext = null;
+let soundEnabled = localStorage.getItem("hod-bento-sound") !== "off";
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    audioContext = new AudioCtx();
+  }
+  if (audioContext.state === "suspended") audioContext.resume();
+  return audioContext;
+}
+
+function tone(ctx, startFreq, endFreq, duration, type = "sine", volume = 0.045, delay = 0) {
+  const now = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(startFreq, now);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFreq), now + duration);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(volume, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.03);
+}
+
+function noise(ctx, duration = 0.08, volume = 0.025, delay = 0, highpass = 500) {
+  const sampleRate = ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, Math.max(1, Math.floor(sampleRate * duration)), sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) {
+    data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+  }
+  const src = ctx.createBufferSource();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  filter.type = "highpass";
+  filter.frequency.value = highpass;
+  gain.gain.value = volume;
+  src.buffer = buffer;
+  src.connect(filter).connect(gain).connect(ctx.destination);
+  const now = ctx.currentTime + delay;
+  src.start(now);
+  src.stop(now + duration);
+}
+
+function playEffect(name) {
+  if (!soundEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  switch (name) {
+    case "menu":
+      tone(ctx, 330, 250, 0.07, "triangle", 0.026);
+      tone(ctx, 165, 135, 0.09, "sine", 0.016, 0.025);
+      break;
+    case "next":
+      tone(ctx, 360, 520, 0.09, "triangle", 0.032);
+      tone(ctx, 520, 690, 0.09, "triangle", 0.024, 0.07);
+      noise(ctx, 0.045, 0.009, 0.025, 1100);
+      break;
+    case "prev":
+      tone(ctx, 520, 350, 0.1, "triangle", 0.03);
+      tone(ctx, 350, 245, 0.09, "triangle", 0.022, 0.07);
+      break;
+    case "bento1":
+      noise(ctx, 0.22, 0.022, 0, 1600);
+      tone(ctx, 145, 105, 0.15, "sine", 0.035, 0.02);
+      break;
+    case "bento2":
+      tone(ctx, 392, 392, 0.11, "sine", 0.034);
+      tone(ctx, 523, 523, 0.13, "sine", 0.03, 0.075);
+      break;
+    case "bento3":
+      tone(ctx, 660, 860, 0.09, "triangle", 0.03);
+      tone(ctx, 880, 1180, 0.15, "sine", 0.02, 0.07);
+      break;
+    case "bento4":
+      noise(ctx, 0.045, 0.048, 0, 2200);
+      noise(ctx, 0.035, 0.035, 0.055, 2800);
+      tone(ctx, 210, 165, 0.08, "square", 0.012);
+      break;
+    case "bento5":
+      tone(ctx, 520, 210, 0.26, "sine", 0.024);
+      tone(ctx, 390, 160, 0.22, "triangle", 0.013, 0.045);
+      break;
+    case "bento6":
+      tone(ctx, 660, 660, 0.12, "sine", 0.025);
+      tone(ctx, 830, 830, 0.14, "sine", 0.024, 0.075);
+      tone(ctx, 1046, 1046, 0.17, "sine", 0.02, 0.15);
+      break;
+    case "dessert":
+      tone(ctx, 523, 523, 0.2, "sine", 0.028);
+      tone(ctx, 659, 659, 0.23, "sine", 0.026, 0.09);
+      tone(ctx, 784, 784, 0.32, "sine", 0.022, 0.18);
+      break;
+    case "toggle":
+      tone(ctx, 440, 660, 0.12, "triangle", 0.028);
+      break;
+    case "intro":
+      tone(ctx, 262, 262, 0.16, "sine", 0.026);
+      tone(ctx, 330, 330, 0.18, "sine", 0.026, 0.10);
+      tone(ctx, 392, 392, 0.20, "sine", 0.028, 0.20);
+      tone(ctx, 523, 523, 0.30, "triangle", 0.032, 0.31);
+      noise(ctx, 0.08, 0.014, 0.23, 1500);
+      break;
+    default:
+      tone(ctx, 280, 340, 0.07, "triangle", 0.022);
+  }
+}
+
+function updateSoundButton() {
+  if (!soundToggle) return;
+  soundToggle.textContent = soundEnabled ? "🔊 Sound On" : "🔇 Sound Off";
+  soundToggle.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+  soundToggle.classList.toggle("muted", !soundEnabled);
+}
+
+function navigationSound(defaultSound, targetIndex) {
+  return visibleSlides[targetIndex]?.type === "closing" ? "dessert" : defaultSound;
+}
+
+const navIcons = ["🎄","⭐","🛠️","📶","🛰️","🎁","✉️","💻","🛡️","📌","❄️","🔔","🎀","🧤","🎅","🌟"];
+
+const bentoShortcuts = [
+ {number:"1",title:"December Overview",sub:"Highlights",target:1,icon:"⭐",className:""},
+ {number:"2",title:"Maintenance",sub:"Site progress",target:2,icon:"🛠️",className:""},
+ {number:"3",title:"Connectivity",sub:"KP and PH",target:3,icon:"📶",className:""},
+ {number:"4",title:"Starlink Review",sub:"Usage investigation",target:4,icon:"🛰️",className:""},
+ {number:"5",title:"MT-OMS",sub:"System preview",target:7,icon:"🎁",className:""},
+ {number:"6",title:"IT Support",sub:"November cases",target:10,icon:"🔔",className:""}
+];
+
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function badge(status, tone = "neutral") {
+  return `<span class="badge ${escapeHtml(tone)}">${escapeHtml(status)}</span>`;
+}
+
+function renderList(items = []) {
+  return `<ul class="clean-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+}
+
+function foodIcon(text="",index=0){return ["🎄","🎁","❄️","🔔","⭐","🧤","🎀","🕯️"][index%8];}
+
+function renderHeader(slide) {
+  return `
+    <header class="slide-header">
+      <div class="paper-label">${escapeHtml(slide.label)}</div>
+      <h2>${escapeHtml(slide.title)}</h2>
+      <p>${escapeHtml(slide.subtitle)}</p>
+    </header>`;
+}
+
+function renderHero(slide) {
+  const meetingLine = (deckData.reportDate || "").replace("HOD Meeting: ", "");
+  return `
+    <article class="slide hero-bento">
+      <div class="kitchen-hero">
+        <div class="kitchen-copy">
+          <div class="open-sign">SEASON'S GREETINGS</div>
+          <p class="hero-kicker">Mountain Torq · December HOD</p>
+          <h2>IT UPDATE</h2>
+          <h3>December IT updates</h3>
+          <div class="meeting-date">${escapeHtml(meetingLine)}</div>
+          <div class="chef-note">🎄 <strong>Reporting period:</strong> 30 October – 2 December 2026.</div>
+        </div>
+        <div class="special-board">
+          <div class="board-pin">CHRISTMAS BRIEFING</div>
+          ${bentoShortcuts.map(item => `
+            <button type="button" class="menu-shortcut ${item.className}" data-jump="${item.target}" data-sound="bento${item.number}">
+              <span class="menu-number">${item.number}</span>
+              <span class="menu-icon">${item.icon}</span>
+              <span class="menu-copy"><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.sub)}</small></span>
+              <span class="menu-arrow">→</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span>🎁 Select a section to jump directly to it.</span>
+        <span class="napkin-copy">IT DEPARTMENT · DECEMBER 2026</span>
+      </div>
+    </article>`;
+}
+
+function renderSummary(slide) {
+  return `
+    <article class="slide wood-board-slide">
+      ${renderHeader(slide)}
+      <div class="red-tray summary-tray">
+        ${(slide.stats || []).map((stat, index) => `
+          <section class="stat-food-card tone-${escapeHtml(stat.tone || "neutral")}">
+            <div class="stat-food">${foodIcon(stat.label, index)}</div>
+            <strong>${escapeHtml(stat.value)}</strong>
+            <span>${escapeHtml(stat.label)}</span>
+          </section>
+        `).join("")}
+      </div>
+      <div class="recipe-card">
+        <div class="recipe-pin">📌</div>
+        <h3>December highlights</h3>
+        ${renderList(slide.highlights)}
+      </div>
+    </article>`;
+}
+
+function renderCards(slide) {
+  return `
+    <article class="slide wood-board-slide">
+      ${renderHeader(slide)}
+      <div class="food-card-grid ${slide.cards?.length === 1 ? "single" : ""}">
+        ${(slide.cards || []).map((card, index) => `
+          <section class="food-card">
+            <div class="food-card-top">
+              <div class="food-icon-bowl">${foodIcon(card.title, index)}</div>
+              <div class="food-card-title">
+                <h3>${escapeHtml(card.title)}</h3>
+                ${badge(card.status, card.tone)}
+              </div>
+            </div>
+            <div class="food-card-body">
+              ${renderList(card.details)}${renderPhotoGallery(card.photos, "case-"+currentIndex+"-"+index)}
+            </div>
+            <div class="card-corner">✦</div>
+          </section>
+        `).join("")}
+      </div>
+    </article>`;
+}
+
+function renderTable(slide) {
+  return `
+    <article class="slide wood-board-slide">
+      ${renderHeader(slide)}
+      <div class="menu-table-wrap">
+        <div class="menu-table-title">December register</div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr>${(slide.columns || []).map(col => `<th>${escapeHtml(col)}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${(slide.rows || []).map((row, rowIndex) => `
+                <tr>
+                  ${row.map((cell, cellIndex) => `<td>${cellIndex === 0 ? `<span class="row-food">${foodIcon(cell, rowIndex)}</span>` : ""}${escapeHtml(cell)}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderTimeline(slide) {
+  return `
+    <article class="slide wood-board-slide">
+      ${renderHeader(slide)}
+      <div class="serving-line">
+        ${(slide.items || []).map((item, index) => `
+          <section class="serving-step">
+            <div class="serving-food">${foodIcon(item.title, index)}</div>
+            <div class="serving-number">${index + 1}</div>
+            <div class="serving-copy">
+              <div class="timeline-title-row">
+                <h3>${escapeHtml(item.title)}</h3>
+                ${badge(item.tag, "info")}
+              </div>
+              <p>${escapeHtml(item.details)}</p>
+            </div>
+          </section>
+        `).join("")}
+      </div>
+    </article>`;
+}
+
+function renderNextActions(slide) {
+  return `
+    <article class="slide wood-board-slide">
+      ${renderHeader(slide)}
+      <div class="ticket-grid">
+        ${(slide.actions || []).map((action, index) => `
+          <section class="order-ticket">
+            <div class="ticket-number">${String(index + 1).padStart(2, "0")}</div>
+            <div class="ticket-content">
+              <h3>${escapeHtml(action.title)}</h3>
+              <div class="ticket-meta">
+                <span>👨‍🍳 <strong>Owner</strong><br>${escapeHtml(action.owner)}</span>
+                <span>⏰ <strong>Target</strong><br>${escapeHtml(action.due)}</span>
+              </div>
+            </div>
+            ${badge(action.status, action.status === "Pending" ? "warning" : action.status === "Monitoring" ? "info" : action.status === "In Progress" ? "warning" : "success")}
+          </section>
+        `).join("")}
+      </div>
+    </article>`;
+}
+
+function renderClosing(slide) {
+  return `
+    <article class="slide closing-food-slide">
+      <div class="dessert-plate">🎄</div>
+      <p class="hero-kicker">Season's greetings</p>
+      <h2>${escapeHtml(slide.title)}</h2>
+      <p class="closing-subtitle">${escapeHtml(slide.subtitle)}</p>
+      <div class="closing-note">
+        <h3>Season's greetings</h3>
+        ${renderList(slide.notes)}
+      </div>
+      <div class="thank-you-sticker">Thank you! ☺</div>
+    </article>`;
+}
+
+function renderSlide() {
+  const slide = visibleSlides[currentIndex];
+  const renderers = {
+    hero: renderHero,
+    summary: renderSummary,
+    cards: renderCards,
+    table: renderTable,
+    timeline: renderTimeline,
+    nextActions: renderNextActions,
+    gallery: renderGallery,
+    starlink: renderStarlink,
+    closing: renderClosing
+  };
+
+  stage.innerHTML = (renderers[slide.type] || renderCards)(slide);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  stage.scrollTop = 0;
+  refreshPhotos();
+  currentSlide.textContent = String(currentIndex + 1);
+  totalSlides.textContent = String(visibleSlides.length);
+  progressBar.style.width = `${((currentIndex + 1) / visibleSlides.length) * 100}%`;
+  prevBtn.disabled = currentIndex === 0;
+  nextBtn.disabled = currentIndex === visibleSlides.length - 1;
+
+  Array.from(nav.children).forEach((button, index) => {
+    button.classList.toggle("active", index === currentIndex);
+  });
+}
+
+function buildNav() {
+  deckTitleSide.textContent = deckData.title;
+  preparedBy.textContent = deckData.preparedBy;
+  reportDate.textContent = deckData.reportDate;
+  totalSlides.textContent = String(visibleSlides.length);
+
+  nav.innerHTML = visibleSlides.map((slide, index) => `
+    <button type="button" data-slide="${index}">
+      <span class="nav-food">${navIcons[index % navIcons.length]}</span>
+      <span class="nav-copy"><small>Slide ${String(index + 1).padStart(2, "0")}</small>${escapeHtml(slide.label || slide.title)}</span>
+    </button>`).join("");
+
+  nav.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-slide]");
+    if (!button) return;
+    const target = Number(button.dataset.slide);
+    playEffect(navigationSound("menu", target));
+    currentIndex = target;
+    renderSlide();
+  });
+}
+
+stage.addEventListener("click", (event) => {
+  const jump = event.target.closest("[data-jump]");
+  if (!jump) return;
+  const target = Number(jump.dataset.jump);
+  if (!Number.isFinite(target) || target < 0 || target >= visibleSlides.length) return;
+  playEffect(jump.dataset.sound || navigationSound("menu", target));
+  currentIndex = target;
+  renderSlide();
+});
+
+prevBtn.addEventListener("click", () => {
+  if (currentIndex > 0) {
+    const target = currentIndex - 1;
+    playEffect(navigationSound("prev", target));
+    currentIndex = target;
+  }
+  renderSlide();
+});
+
+nextBtn.addEventListener("click", () => {
+  if (currentIndex < visibleSlides.length - 1) {
+    const target = currentIndex + 1;
+    playEffect(navigationSound("next", target));
+    currentIndex = target;
+  }
+  renderSlide();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+    if (currentIndex < visibleSlides.length - 1) {
+      const target = currentIndex + 1;
+      playEffect(navigationSound("next", target));
+      currentIndex = target;
+    }
+    renderSlide();
+  }
+  if (["ArrowLeft", "PageUp"].includes(event.key)) {
+    if (currentIndex > 0) {
+      const target = currentIndex - 1;
+      playEffect(navigationSound("prev", target));
+      currentIndex = target;
+    }
+    renderSlide();
+  }
+  if (event.key === "Home") {
+    playEffect("menu");
+    currentIndex = 0;
+    renderSlide();
+  }
+});
+
+toggleSidebar.addEventListener("click", () => {
+  playEffect("menu");
+  sidebar.classList.toggle("hidden");
+});
+
+soundToggle?.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  localStorage.setItem("hod-bento-sound", soundEnabled ? "on" : "off");
+  updateSoundButton();
+  if (soundEnabled) playEffect("toggle");
+});
+
+startPresentation?.addEventListener("click", () => {
+  getAudioContext();
+  playEffect("intro");
+  document.body.classList.add("presentation-started");
+  startScreen?.classList.add("is-leaving");
+
+  window.setTimeout(() => {
+    startScreen?.remove();
+    document.body.classList.remove("presentation-locked");
+  }, 850);
+});
+
+
+const localPhotos = new Map();
+const localSlots = new Map();
+function photoKey(group,index){return group+":"+index;}
+function renderPhotoGallery(photos=[],group){
+ if(!photos.length)return "";
+ return `<div class="photo-gallery" data-group="${escapeHtml(group)}">
+ <div class="photo-tools"><span>Photo preview · ${photos.length} slot(s)</span><label class="photo-add">Choose local photos<input type="file" accept="image/*" multiple data-photo-group="${escapeHtml(group)}" hidden></label></div>
+ <div class="photo-grid">${photos.map((name,i)=>`<button type="button" class="photo-slot" data-photo-key="${escapeHtml(photoKey(group,i))}" data-filename="${escapeHtml(name)}" title="${escapeHtml(name)}"><span>📷 Photo ${i+1}</span></button>`).join("")}</div>
+ </div>`;
+}
+function renderGallery(slide){
+ return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="recipe-card gallery-intro">${renderList(slide.details)}</div>${renderPhotoGallery(slide.photos,"mt-oms")}</article>`;
+}
+function renderStarlink(slide){
+ return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="season-chart">${slide.periods.map(p=>`<div class="chart-row"><span>${escapeHtml(p[0])}</span><div class="chart-track"><div style="width:${p[2]/8*100}%"></div></div><strong>${p[2]} days</strong><small>${escapeHtml(p[1])}</small></div>`).join("")}</div><div class="menu-table-wrap"><div class="table-scroll"><table><thead><tr><th>Billing cycle</th><th>Total usage (GB)</th><th>Dropbox uploads (GB)</th></tr></thead><tbody>${slide.periods.map(p=>`<tr><td>${escapeHtml(p[0])}</td><td>${p[3]}</td><td>${p[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div></div><div class="recipe-card">${renderList(slide.notes)}</div></article>`;
+}
+function refreshPhotos(){
+ document.querySelectorAll("[data-photo-key]").forEach(btn=>{
+  const url=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);
+  if(url){btn.replaceChildren();const img=document.createElement("img");img.src=url;img.alt="Selected local presentation photo";btn.append(img);}
+ });
+}
+function readPhoto(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+document.addEventListener("change",async e=>{
+ const input=e.target;if(!input.matches('input[type=file]'))return;
+ const files=Array.from(input.files||[]);
+ try{
+ if(input.id==="allPhotos"){for(const f of files){localPhotos.set(f.name,await readPhoto(f));}}
+ else if(input.dataset.photoGroup){const group=input.dataset.photoGroup;const buttons=Array.from(document.querySelectorAll("[data-photo-key]")).filter(b=>b.dataset.photoKey.startsWith(group+":"));
+ for(let i=0;i<files.length;i++){const f=files[i],match=buttons.find(b=>b.dataset.filename===f.name),key=match?.dataset.photoKey||buttons[i]?.dataset.photoKey;if(key)localSlots.set(key,await readPhoto(f));}}
+ refreshPhotos();
+ }catch(err){alert("Could not load one or more images. Please try again.");}
+});
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-photo-key]");if(!btn)return;
+ const url=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);if(!url){btn.closest(".photo-gallery").querySelector("input").click();return;}
+ const modal=document.getElementById("photoModal");modal.querySelector("img").src=url;modal.showModal();
+});
+document.getElementById("photoModal").addEventListener("click",e=>{if(e.target.tagName!=="IMG")e.currentTarget.close();});
+document.getElementById("allPhotos").addEventListener("click",()=>{});
+
+updateSoundButton();
+buildNav();
+renderSlide();
+
+</script>
+</body>
+</html>
