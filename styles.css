@@ -1388,3 +1388,60 @@ tbody tr:hover td { background: #fff4db; }
     color: black !important;
   }
 }
+
+/* December Christmas theme */
+:root{--board:#123f36;--board-deep:#092a23;--chalk:#fff6e7;--paper:#fffaf3;--red:#b72d40;--mustard:#e8bb68;--shadow:0 20px 45px #071e2252}
+body{background:radial-gradient(circle at 14% 12%,#fbf7ec 0 2px,transparent 3px),radial-gradient(circle at 80% 65%,#fff8dc 0 2px,transparent 3px),linear-gradient(140deg,#102e30,#214b43 55%,#0d2928);background-size:85px 85px,113px 113px,auto;background-attachment:fixed}
+body::before{opacity:.22;background:radial-gradient(circle,#fff 1px,transparent 2px);background-size:45px 45px;z-index:0}
+.start-screen{background:radial-gradient(ellipse at top,#346450,#102e2b 70%)}
+.start-kitchen-card{background:linear-gradient(155deg,#a8273a,#681b2c);border:3px solid #ebc778;border-radius:26px}
+.start-sign,.start-presentation-btn{background:#f5d68e;color:#452825}
+.start-cloche{font-size:clamp(5rem,12vw,9rem)}
+.sidebar{background:linear-gradient(155deg,#123e35,#0b2924);border:2px solid #d5ad64}
+.sidebar-note{background:#a8273a;color:#fff8ed;box-shadow:0 5px 0 #711b2a}
+.brand-mark{background:#f6deb0;box-shadow:0 5px 0 #ab7a36}
+.slide-nav button.active{background:#f6d78e;color:#32241c;border-color:#f6d78e}
+.topbar{background:#fff8eb;border:2px solid #d7b36c}
+.progress-bar{background:repeating-linear-gradient(90deg,#b72d40 0 30px,#f1d38b 30px 60px,#28664e 60px 90px)}
+.hero-bento,.closing-food-slide{background:radial-gradient(circle at 90% 8%,#f6e2b5,transparent 33%),linear-gradient(145deg,#fffaf0,#f1e4c9);border:3px solid #d8b46a}
+.special-board,.wood-board-slide{background:linear-gradient(145deg,#15463b,#092e28);border:3px solid #d6af62}
+.open-sign,.card-corner{background:#b72d40}
+.board-pin,.paper-label,.menu-number,.thank-you-sticker{background:#eac67e;color:#3a271c;box-shadow:0 4px 0 #a17b43}
+.slide-header h2{font-size:clamp(1.9rem,3.3vw,3.25rem)}
+.slide-header p{font-size:1rem}
+.food-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.food-card{background:#fffaf1;border:1px solid #e0c28d;box-shadow:0 6px 0 #957749}
+.food-card-top{background:#f5e4bf;min-height:68px}
+.food-icon-bowl{width:48px;height:48px;font-size:1.7rem}
+.food-card-title h3{font-size:1.13rem}
+.food-card-body{padding:3px 14px 18px}
+.clean-list{gap:6px}
+.clean-list li{font-weight:700;font-size:clamp(.87rem,1.1vw,1.04rem)}
+.recipe-card::before{content:"DECEMBER NOTES"}
+.recipe-card{background:#fffaf0;transform:none}
+.stat-food-card strong{font-size:clamp(1.4rem,2.5vw,2.3rem)}
+.prop-lemon,.prop-leaf{display:none}
+.prop-napkin{background:repeating-linear-gradient(45deg,#b72d40 0 12px,#f4dc9d 12px 24px,#28664e 24px 36px)}
+.photo-gallery{margin-top:15px;padding:10px;border:1px dashed #c7aa73;border-radius:10px;background:#f8edda;color:#362a20}
+.wood-board-slide>.photo-gallery{padding:14px;margin-top:15px}
+.photo-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.77rem;font-weight:800;margin-bottom:8px}
+.photo-add,.photo-global{display:inline-block;border:1px solid #ba9658;background:#fff5df;color:#3d3325;padding:6px 9px;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:900}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px}
+.photo-slot{min-height:95px;aspect-ratio:4/3;border:1px solid #d4b781;border-radius:7px;overflow:hidden;background:#fff9ed;color:#786145;cursor:pointer;display:grid;place-items:center;padding:0}
+.photo-slot img{width:100%;height:100%;object-fit:contain;display:block;background:#182d27}
+.wood-board-slide>.photo-gallery .photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wood-board-slide>.photo-gallery .photo-slot{aspect-ratio:2.05}
+.gallery-intro{margin-top:0;padding:12px 18px}
+#photoModal{border:2px solid #dfbb76;border-radius:12px;background:#122c26;padding:12px;max-width:94vw;max-height:94vh}
+#photoModal::backdrop{background:#000c}
+#photoModal img{display:block;max-height:85vh;max-width:88vw;object-fit:contain}
+#photoModal button{display:block;margin:0 0 7px auto;background:#f4d48c;border:0;padding:6px 12px;border-radius:6px;cursor:pointer}
+.season-chart{background:#fff7e8;color:#322a20;border-radius:12px;padding:14px;margin-bottom:12px;display:grid;gap:11px}
+.chart-row{display:grid;grid-template-columns:150px 1fr 75px 60px;align-items:center;gap:12px;font-size:.9rem;font-weight:800}
+.chart-track{height:20px;border-radius:10px;background:#e9dcc4;overflow:hidden}
+.chart-track>div{height:100%;background:linear-gradient(90deg,#28664e,#b72d40);border-radius:10px}
+.chart-row small{font-weight:700;color:#695c48}
+.season-chart+ .menu-table-wrap table{min-width:520px}
+.slide-stage .serving-step .badge{white-space:normal}
+@media(max-width:720px){.chart-row{grid-template-columns:95px 1fr 52px;gap:5px;font-size:.75rem}.chart-row small{display:none}.wood-board-slide>.photo-gallery .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo-tools{flex-wrap:wrap}.hero-foot{flex-wrap:wrap}}
+@media print{.photo-tools,.photo-global,#photoModal{display:none!important}}
