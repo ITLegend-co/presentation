@@ -457,6 +457,24 @@ const deckData = {
       ]
     },
     {
+      "type": "cards",
+      "label": "Support 11",
+      "title": "IT Support · 11",
+      "subtitle": "Outlook reminder issue",
+      "cards": [
+        {
+          "title": "11 · Fae’s Outlook reminders",
+          "status": "Pending investigation",
+          "tone": "warning",
+          "details": [
+            "Fae continues to receive Outlook reminders from RSVN even though the reminders have been removed.",
+            "IT will investigate the issue this week."
+          ],
+          "photos": []
+        }
+      ]
+    },
+    {
       "type": "closing",
       "label": "Closing",
       "title": "Merry Christmas & Thank You!",
