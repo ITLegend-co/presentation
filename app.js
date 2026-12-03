@@ -186,9 +186,17 @@ const bentoShortcuts = [
   },
   {
     "number": "6",
+    "title": "IT Helpdesk",
+    "sub": "Upcoming launch",
+    "target": 6,
+    "icon": "💻",
+    "className": ""
+  },
+  {
+    "number": "7",
     "title": "IT Support",
     "sub": "November cases",
-    "target": 8,
+    "target": 9,
     "icon": "🔔",
     "className": ""
   }
@@ -521,7 +529,7 @@ function renderPhotoGallery(photos=[],group){
  </div>`;
 }
 function renderGallery(slide){
- return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="recipe-card gallery-intro">${renderList(slide.details)}</div>${renderPhotoGallery(slide.photos,"mt-oms")}</article>`;
+ return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="recipe-card gallery-intro">${renderList(slide.details)}</div>${renderPhotoGallery(slide.photos,slide.label==="MT-OMS"?"mt-oms":"helpdesk")}</article>`;
 }
 function renderStarlink(slide){
  return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="season-chart">${slide.periods.map(p=>`<div class="chart-row"><span>${escapeHtml(p[0])}</span><div class="chart-track"><div style="width:${p[2]/8*100}%"></div></div><strong>${p[2]} days</strong><small>${escapeHtml(p[1])}</small></div>`).join("")}</div><div class="menu-table-wrap"><div class="table-scroll"><table><thead><tr><th>Billing cycle</th><th>Total usage (GB)</th><th>Dropbox uploads (GB)</th><th style="text-align:right">Dropbox share (%)</th></tr></thead><tbody>${slide.periods.map(p=>`<tr><td>${escapeHtml(p[0])}</td><td>${p[3]}</td><td>${p[4].toFixed(2)}</td><td style="text-align:right;font-weight:800">${p[3]>0?(p[4]/p[3]*100).toFixed(1)+"%":"—"}</td></tr>`).join("")}</tbody></table></div></div><div class="recipe-card">${renderList(slide.notes)}</div></article>`;
@@ -567,7 +575,7 @@ if(originalStandaloneMarkup){
  save.addEventListener("click",()=>{
   const embedded=Object.fromEntries(localPhotos);
   deckData.slides.forEach((slide,index)=>{
-   const groups=slide.type==="gallery"?[{name:"mt-oms",photos:slide.photos}]: (slide.cards||[]).map((c,j)=>({name:"case-"+index+"-"+j,photos:c.photos}));
+   const groups=slide.type==="gallery"?[{name:slide.label==="MT-OMS"?"mt-oms":"helpdesk",photos:slide.photos}]: (slide.cards||[]).map((c,j)=>({name:"case-"+index+"-"+j,photos:c.photos}));
    groups.forEach(g=>(g.photos||[]).forEach((name,j)=>{const value=localSlots.get(photoKey(g.name,j));if(value)embedded[name]=value;}));
   });
   const count=Object.keys(embedded).length;
