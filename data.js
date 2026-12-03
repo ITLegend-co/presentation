@@ -50,7 +50,8 @@ const deckData = {
         "PH Starlink data usage investigation completed.",
         "MT-OMS prototype developed; item movement history requires amendment.",
         "PHP2Shell vendor review updated: ABSS and SQL not affected, as reported.",
-        "Website launch awaits further instruction; PH CCTV remains KIV."
+        "Website launch awaits further instruction; PH CCTV remains KIV.",
+        "M365 replacement Scenario S01 proposed: estimated annual savings of RM3,346.99 (63.4%)."
       ]
     },
     {
@@ -121,26 +122,46 @@ const deckData = {
     {
       "type": "cards",
       "label": "M365 Review",
-      "title": "Microsoft 365 & Email Hosting",
-      "subtitle": "Proposed arrangements; no migration decision confirmed",
+      "title": "Microsoft 365 Replacement Proposal",
+      "subtitle": "Scenario S01 recommended for evaluation · Subject to Management approval",
       "cards": [
         {
-          "title": "Microsoft 365",
-          "status": "Recommendation",
-          "tone": "info",
+          "title": "Current M365 Business Standard",
+          "status": "RM5,281.20 / year",
+          "tone": "neutral",
           "details": [
-            "Retain licences for Madam, Fae and RSVN based on usage.",
-            "Continue using Microsoft Teams for meetings."
+            "10 users; next renewal on 8 July 2027.",
+            "Several bundled services are not widely utilised."
           ],
           "photos": []
         },
         {
-          "title": "Shared storage",
-          "status": "Recommendation",
+          "title": "Recommended Scenario S01",
+          "status": "RM1,934.21 / year",
           "tone": "info",
           "details": [
-            "Consider NAS for shared storage and remote access.",
-            "Preventive maintenance every six months."
+            "Existing Office 2021 + pCloud 10TB (annual).",
+            "Free Google Docs, Sheets & Slides + one Zoom Pro host."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Potential annual savings",
+          "status": "63.4% estimated reduction",
+          "tone": "success",
+          "details": [
+            "RM3,346.99 per year in estimated savings.",
+            "Excludes unconfirmed taxes and migration expenses."
+          ],
+          "photos": []
+        },
+        {
+          "title": "Testing & migration preparation",
+          "status": "Pending approval",
+          "tone": "warning",
+          "details": [
+            "Trial annual pCloud and verify folder permissions and collaboration arrangements.",
+            "Prepare and verify a temporary 10TB NAS backup before migration and renewal on 8 July 2027."
           ],
           "photos": []
         }
