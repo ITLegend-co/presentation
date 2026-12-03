@@ -466,7 +466,9 @@ startPresentation?.addEventListener("click", () => {
 });
 
 
-const localPhotos = new Map();
+const embeddedPhotoData = document.getElementById("embedded-photo-data");
+const localPhotos = new Map(Object.entries(JSON.parse(embeddedPhotoData?.textContent || "{}")));
+const originalStandaloneMarkup = embeddedPhotoData ? "<!DOCTYPE html>\n" + document.documentElement.outerHTML : null;
 const localSlots = new Map();
 function photoKey(group,index){return group+":"+index;}
 function renderPhotoGallery(photos=[],group){
@@ -484,8 +486,15 @@ function renderStarlink(slide){
 }
 function refreshPhotos(){
  document.querySelectorAll("[data-photo-key]").forEach(btn=>{
-  const url=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);
-  if(url){btn.replaceChildren();const img=document.createElement("img");img.src=url;img.alt="Selected local presentation photo";btn.append(img);}
+  const selected=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);
+  const url=selected||"images/"+encodeURIComponent(btn.dataset.filename);
+  if(btn.dataset.attempted===url)return;
+  btn.dataset.attempted=url;
+  const img=document.createElement("img");
+  img.alt="Presentation photo";
+  img.onload=()=>{btn.replaceChildren(img);};
+  img.onerror=()=>{btn.replaceChildren();const label=document.createElement("span");label.textContent="Photo not found · choose image";btn.append(label);};
+  img.src=url;
  });
 }
 function readPhoto(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
@@ -501,11 +510,32 @@ document.addEventListener("change",async e=>{
 });
 document.addEventListener("click",e=>{
  const btn=e.target.closest("[data-photo-key]");if(!btn)return;
- const url=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);if(!url){btn.closest(".photo-gallery").querySelector("input").click();return;}
+ const url=btn.querySelector("img")?.src;if(!url){btn.closest(".photo-gallery").querySelector("input").click();return;}
  const modal=document.getElementById("photoModal");modal.querySelector("img").src=url;modal.showModal();
 });
 document.getElementById("photoModal").addEventListener("click",e=>{if(e.target.tagName!=="IMG")e.currentTarget.close();});
 document.getElementById("allPhotos").addEventListener("click",()=>{});
+
+
+if(originalStandaloneMarkup){
+ const save=document.createElement("button");
+ save.type="button";save.className="ghost-btn";save.textContent="Save HTML with photos";
+ save.title="Embed selected photos into a new offline HTML file";
+ document.querySelector(".topbar").append(save);
+ save.addEventListener("click",()=>{
+  const embedded=Object.fromEntries(localPhotos);
+  deckData.slides.forEach((slide,index)=>{
+   const groups=slide.type==="gallery"?[{name:"mt-oms",photos:slide.photos}]: (slide.cards||[]).map((c,j)=>({name:"case-"+index+"-"+j,photos:c.photos}));
+   groups.forEach(g=>(g.photos||[]).forEach((name,j)=>{const value=localSlots.get(photoKey(g.name,j));if(value)embedded[name]=value;}));
+  });
+  const count=Object.keys(embedded).length;
+  if(!count){alert("Select the original or redacted photos once using Load photos before saving an embedded copy.");return;}
+  const doc=new DOMParser().parseFromString(originalStandaloneMarkup,"text/html");
+  doc.getElementById("embedded-photo-data").textContent=JSON.stringify(embedded).replaceAll("<","\\u003c");
+  const blob=new Blob(["<!DOCTYPE html>\n"+doc.documentElement.outerHTML],{type:"text/html;charset=utf-8"});
+  const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="IT_HOD_03_Dec_2026_with_photos.html";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ });
+}
 
 updateSoundButton();
 buildNav();
