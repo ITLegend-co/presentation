@@ -51,7 +51,8 @@ const deckData = {
         "MT-OMS prototype developed; item movement history requires amendment.",
         "PHP2Shell vendor review updated: ABSS and SQL not affected, as reported.",
         "Website launch awaits further instruction; PH CCTV remains KIV.",
-        "M365 replacement Scenario S01 proposed: estimated annual savings of RM3,346.99 (63.4%)."
+        "M365 replacement Scenario S01 proposed: estimated annual savings of RM3,346.99 (63.4%).",
+        "IT Helpdesk planned for Dec 2026 – Jan 2027; final adjustments ongoing."
       ]
     },
     {
@@ -183,6 +184,23 @@ const deckData = {
         "Screenshot 2026-12-03 085626.png",
         "Screenshot 2026-12-03 085639.png",
         "Screenshot 2026-12-03 085650.png"
+      ]
+    },
+    {
+      "type": "gallery",
+      "label": "IT Helpdesk",
+      "title": "Upcoming IT Helpdesk System",
+      "subtitle": "Expected launch: December 2026 – January 2027 · Final adjustments ongoing",
+      "details": [
+        "Proper records and tracking of IT support requests.",
+        "Management can view ticket status and progress directly.",
+        "Staff can submit issues and follow updates on their requests.",
+        "Final adjustments and testing are ongoing. Official staff announcement will follow."
+      ],
+      "photos": [
+        "Screenshot 2026-12-03 104953.png",
+        "Screenshot 2026-12-03 105022.png",
+        "Screenshot 2026-12-03 105052.png"
       ]
     },
     {
