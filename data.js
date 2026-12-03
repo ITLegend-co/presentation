@@ -47,8 +47,7 @@ const deckData = {
         }
       ],
       "highlights": [
-        "KP internet monitoring completed; Unifi is slightly faster overall.",
-        "PH Starlink investigation completed; improved monitoring proposed.",
+        "PH Starlink data usage investigation completed.",
         "MT-OMS prototype developed; item movement history requires amendment.",
         "PHP2Shell vendor review updated: ABSS and SQL not affected, as reported.",
         "Website launch awaits further instruction; PH CCTV remains KIV."
@@ -74,44 +73,6 @@ const deckData = {
           "title": "Pendant Hut",
           "tag": "100% Complete",
           "details": "Previously completed."
-        }
-      ]
-    },
-    {
-      "type": "cards",
-      "label": "KP Internet",
-      "title": "KP U Mobile vs Unifi",
-      "subtitle": "Final monitoring findings",
-      "cards": [
-        {
-          "title": "U Mobile",
-          "status": "Monitoring completed",
-          "tone": "info",
-          "details": [
-            "More stable in the previous October monitoring period.",
-            "Overall speed slightly lower than Unifi."
-          ],
-          "photos": []
-        },
-        {
-          "title": "Unifi",
-          "status": "Monitoring completed",
-          "tone": "info",
-          "details": [
-            "Slightly faster overall than the mobile connection.",
-            "KP Unifi is less stable than KK Office Unifi."
-          ],
-          "photos": []
-        },
-        {
-          "title": "Recommendation",
-          "status": "For consideration",
-          "tone": "warning",
-          "details": [
-            "Prioritise operational stability when deciding the primary connection.",
-            "No final primary/backup change confirmed."
-          ],
-          "photos": []
         }
       ]
     },
@@ -155,42 +116,6 @@ const deckData = {
         "Dropbox was a significant contributor. In the investigated records, 31.86 GB of 39.68 GB on the OIC laptop was attributed to Dropbox (80.3%).",
         "Dropbox upload figures alone do not establish the overall cause; the exact reason for priority data depletion remains unconfirmed.",
         "Current cycle totals are partial, through 1 December."
-      ]
-    },
-    {
-      "type": "cards",
-      "label": "PH Network",
-      "title": "PH Network Equipment Proposal",
-      "subtitle": "Improve visibility of device and application data usage",
-      "cards": [
-        {
-          "title": "Existing: TP-Link TL-ER6020",
-          "status": "Current",
-          "tone": "neutral",
-          "details": [
-            "Limited device/application usage visibility and historical reporting."
-          ],
-          "photos": []
-        },
-        {
-          "title": "Proposed: UniFi Cloud Gateway Max",
-          "status": "Proposed",
-          "tone": "warning",
-          "details": [
-            "More detailed device and application traffic monitoring.",
-            "Centralised management and improved historical visibility."
-          ],
-          "photos": []
-        },
-        {
-          "title": "Estimated overall budget",
-          "status": "RM2,500",
-          "tone": "warning",
-          "details": [
-            "For Management consideration; purchase not confirmed."
-          ],
-          "photos": []
-        }
       ]
     },
     {
