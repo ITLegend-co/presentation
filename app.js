@@ -141,15 +141,15 @@ function navigationSound(defaultSound, targetIndex) {
   return visibleSlides[targetIndex]?.type === "closing" ? "dessert" : defaultSound;
 }
 
-const navIcons = ["🏠", "📋", "✅", "🛡️", "📡", "🧰", "💻", "🌐", "🧾", "🎯", "🍰"];
+const navIcons = ["🎄","⭐","🛠️","📶","🛰️","🎁","✉️","💻","🛡️","📌","❄️","🔔","🎀","🧤","🎅","🌟"];
 
 const bentoShortcuts = [
-  { number: "1", title: "Today's Specials", sub: "October overview", target: 1, icon: "📋", className: "food-teriyaki" },
-  { number: "2", title: "Served", sub: "Completed this month", target: 2, icon: "✅", className: "food-rice" },
-  { number: "3", title: "On the Stove", sub: "Connectivity", target: 4, icon: "📡", className: "food-greens" },
-  { number: "4", title: "Kitchen Check", sub: "Maintenance", target: 5, icon: "🧰", className: "food-fried" },
-  { number: "5", title: "Cooking Next", sub: "Systems & website", target: 6, icon: "💻", className: "food-noodles" },
-  { number: "6", title: "Website Launch", sub: "Before 15 November", target: 7, icon: "🌐", className: "food-fruit" }
+ {number:"1",title:"December Overview",sub:"Highlights",target:1,icon:"⭐",className:""},
+ {number:"2",title:"Maintenance",sub:"Site progress",target:2,icon:"🛠️",className:""},
+ {number:"3",title:"Connectivity",sub:"KP and PH",target:3,icon:"📶",className:""},
+ {number:"4",title:"Starlink Review",sub:"Usage investigation",target:4,icon:"🛰️",className:""},
+ {number:"5",title:"MT-OMS",sub:"System preview",target:7,icon:"🎁",className:""},
+ {number:"6",title:"IT Support",sub:"November cases",target:10,icon:"🔔",className:""}
 ];
 
 function escapeHtml(value) {
@@ -169,19 +169,7 @@ function renderList(items = []) {
   return `<ul class="clean-list">${items.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
 }
 
-function foodIcon(text = "", index = 0) {
-  const lower = String(text).toLowerCase();
-  if (lower.includes("email") || lower.includes("spam")) return "🥬";
-  if (lower.includes("internet") || lower.includes("connect")) return "🍜";
-  if (lower.includes("antivirus") || lower.includes("security")) return "🥦";
-  if (lower.includes("printer") || lower.includes("toner")) return "🍙";
-  if (lower.includes("subscription") || lower.includes("renewal")) return "🍓";
-  if (lower.includes("maintenance") || lower.includes("warranty")) return "🥕";
-  if (lower.includes("system") || lower.includes("odoo") || lower.includes("pms")) return "🥟";
-  if (lower.includes("completed") || lower.includes("upgrade")) return "🍗";
-  const icons = ["🍗", "🍙", "🥦", "🍤", "🍜", "🍓", "🥕", "🥟"];
-  return icons[index % icons.length];
-}
+function foodIcon(text="",index=0){return ["🎄","🎁","❄️","🔔","⭐","🧤","🎀","🕯️"][index%8];}
 
 function renderHeader(slide) {
   return `
@@ -198,15 +186,15 @@ function renderHero(slide) {
     <article class="slide hero-bento">
       <div class="kitchen-hero">
         <div class="kitchen-copy">
-          <div class="open-sign">OPEN · HOD SERVICE</div>
-          <p class="hero-kicker">Mountain Torq IT Kitchen</p>
+          <div class="open-sign">SEASON'S GREETINGS</div>
+          <p class="hero-kicker">Mountain Torq · December HOD</p>
           <h2>IT UPDATE</h2>
-          <h3>Fresh October updates, served for Management.</h3>
+          <h3>December IT updates</h3>
           <div class="meeting-date">${escapeHtml(meetingLine)}</div>
-          <div class="chef-note">👨‍🍳 <strong>Chef's note:</strong> completed work first, pending orders next.</div>
+          <div class="chef-note">🎄 <strong>Reporting period:</strong> 30 October – 2 December 2026.</div>
         </div>
         <div class="special-board">
-          <div class="board-pin">TODAY'S MENU</div>
+          <div class="board-pin">CHRISTMAS BRIEFING</div>
           ${bentoShortcuts.map(item => `
             <button type="button" class="menu-shortcut ${item.className}" data-jump="${item.target}" data-sound="bento${item.number}">
               <span class="menu-number">${item.number}</span>
@@ -218,8 +206,8 @@ function renderHero(slide) {
         </div>
       </div>
       <div class="hero-foot">
-        <span>🍽️ Pick a menu item to jump straight to that section.</span>
-        <span class="napkin-copy">STATUS: FRESH · CHECKED · READY TO SERVE</span>
+        <span>🎁 Select a section to jump directly to it.</span>
+        <span class="napkin-copy">IT DEPARTMENT · DECEMBER 2026</span>
       </div>
     </article>`;
 }
@@ -239,7 +227,7 @@ function renderSummary(slide) {
       </div>
       <div class="recipe-card">
         <div class="recipe-pin">📌</div>
-        <h3>Today’s Specials</h3>
+        <h3>December highlights</h3>
         ${renderList(slide.highlights)}
       </div>
     </article>`;
@@ -260,7 +248,7 @@ function renderCards(slide) {
               </div>
             </div>
             <div class="food-card-body">
-              ${renderList(card.details)}
+              ${renderList(card.details)}${renderPhotoGallery(card.photos, "case-"+currentIndex+"-"+index)}
             </div>
             <div class="card-corner">✦</div>
           </section>
@@ -274,7 +262,7 @@ function renderTable(slide) {
     <article class="slide wood-board-slide">
       ${renderHeader(slide)}
       <div class="menu-table-wrap">
-        <div class="menu-table-title">🧾 Kitchen Register</div>
+        <div class="menu-table-title">December register</div>
         <div class="table-scroll">
           <table>
             <thead><tr>${(slide.columns || []).map(col => `<th>${escapeHtml(col)}</th>`).join("")}</tr></thead>
@@ -338,12 +326,12 @@ function renderNextActions(slide) {
 function renderClosing(slide) {
   return `
     <article class="slide closing-food-slide">
-      <div class="dessert-plate">🍰</div>
-      <p class="hero-kicker">Dessert is served</p>
+      <div class="dessert-plate">🎄</div>
+      <p class="hero-kicker">Season's greetings</p>
       <h2>${escapeHtml(slide.title)}</h2>
       <p class="closing-subtitle">${escapeHtml(slide.subtitle)}</p>
       <div class="closing-note">
-        <h3>Kitchen Notes</h3>
+        <h3>Season's greetings</h3>
         ${renderList(slide.notes)}
       </div>
       <div class="thank-you-sticker">Thank you! ☺</div>
@@ -359,12 +347,15 @@ function renderSlide() {
     table: renderTable,
     timeline: renderTimeline,
     nextActions: renderNextActions,
+    gallery: renderGallery,
+    starlink: renderStarlink,
     closing: renderClosing
   };
 
   stage.innerHTML = (renderers[slide.type] || renderCards)(slide);
   window.scrollTo({ top: 0, behavior: "smooth" });
   stage.scrollTop = 0;
+  refreshPhotos();
   currentSlide.textContent = String(currentIndex + 1);
   totalSlides.textContent = String(visibleSlides.length);
   progressBar.style.width = `${((currentIndex + 1) / visibleSlides.length) * 100}%`;
@@ -385,7 +376,7 @@ function buildNav() {
   nav.innerHTML = visibleSlides.map((slide, index) => `
     <button type="button" data-slide="${index}">
       <span class="nav-food">${navIcons[index % navIcons.length]}</span>
-      <span class="nav-copy"><small>Dish ${String(index + 1).padStart(2, "0")}</small>${escapeHtml(slide.label || slide.title)}</span>
+      <span class="nav-copy"><small>Slide ${String(index + 1).padStart(2, "0")}</small>${escapeHtml(slide.label || slide.title)}</span>
     </button>`).join("");
 
   nav.addEventListener("click", (event) => {
@@ -473,6 +464,48 @@ startPresentation?.addEventListener("click", () => {
     document.body.classList.remove("presentation-locked");
   }, 850);
 });
+
+
+const localPhotos = new Map();
+const localSlots = new Map();
+function photoKey(group,index){return group+":"+index;}
+function renderPhotoGallery(photos=[],group){
+ if(!photos.length)return "";
+ return `<div class="photo-gallery" data-group="${escapeHtml(group)}">
+ <div class="photo-tools"><span>Photo preview · ${photos.length} slot(s)</span><label class="photo-add">Choose local photos<input type="file" accept="image/*" multiple data-photo-group="${escapeHtml(group)}" hidden></label></div>
+ <div class="photo-grid">${photos.map((name,i)=>`<button type="button" class="photo-slot" data-photo-key="${escapeHtml(photoKey(group,i))}" data-filename="${escapeHtml(name)}" title="${escapeHtml(name)}"><span>📷 Photo ${i+1}</span></button>`).join("")}</div>
+ </div>`;
+}
+function renderGallery(slide){
+ return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="recipe-card gallery-intro">${renderList(slide.details)}</div>${renderPhotoGallery(slide.photos,"mt-oms")}</article>`;
+}
+function renderStarlink(slide){
+ return `<article class="slide wood-board-slide">${renderHeader(slide)}<div class="season-chart">${slide.periods.map(p=>`<div class="chart-row"><span>${escapeHtml(p[0])}</span><div class="chart-track"><div style="width:${p[2]/8*100}%"></div></div><strong>${p[2]} days</strong><small>${escapeHtml(p[1])}</small></div>`).join("")}</div><div class="menu-table-wrap"><div class="table-scroll"><table><thead><tr><th>Billing cycle</th><th>Total usage (GB)</th><th>Dropbox uploads (GB)</th></tr></thead><tbody>${slide.periods.map(p=>`<tr><td>${escapeHtml(p[0])}</td><td>${p[3]}</td><td>${p[4].toFixed(2)}</td></tr>`).join("")}</tbody></table></div></div><div class="recipe-card">${renderList(slide.notes)}</div></article>`;
+}
+function refreshPhotos(){
+ document.querySelectorAll("[data-photo-key]").forEach(btn=>{
+  const url=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);
+  if(url){btn.replaceChildren();const img=document.createElement("img");img.src=url;img.alt="Selected local presentation photo";btn.append(img);}
+ });
+}
+function readPhoto(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});}
+document.addEventListener("change",async e=>{
+ const input=e.target;if(!input.matches('input[type=file]'))return;
+ const files=Array.from(input.files||[]);
+ try{
+ if(input.id==="allPhotos"){for(const f of files){localPhotos.set(f.name,await readPhoto(f));}}
+ else if(input.dataset.photoGroup){const group=input.dataset.photoGroup;const buttons=Array.from(document.querySelectorAll("[data-photo-key]")).filter(b=>b.dataset.photoKey.startsWith(group+":"));
+ for(let i=0;i<files.length;i++){const f=files[i],match=buttons.find(b=>b.dataset.filename===f.name),key=match?.dataset.photoKey||buttons[i]?.dataset.photoKey;if(key)localSlots.set(key,await readPhoto(f));}}
+ refreshPhotos();
+ }catch(err){alert("Could not load one or more images. Please try again.");}
+});
+document.addEventListener("click",e=>{
+ const btn=e.target.closest("[data-photo-key]");if(!btn)return;
+ const url=localSlots.get(btn.dataset.photoKey)||localPhotos.get(btn.dataset.filename);if(!url){btn.closest(".photo-gallery").querySelector("input").click();return;}
+ const modal=document.getElementById("photoModal");modal.querySelector("img").src=url;modal.showModal();
+});
+document.getElementById("photoModal").addEventListener("click",e=>{if(e.target.tagName!=="IMG")e.currentTarget.close();});
+document.getElementById("allPhotos").addEventListener("click",()=>{});
 
 updateSoundButton();
 buildNav();
