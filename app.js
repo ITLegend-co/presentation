@@ -144,12 +144,54 @@ function navigationSound(defaultSound, targetIndex) {
 const navIcons = ["🎄","⭐","🛠️","📶","🛰️","🎁","✉️","💻","🛡️","📌","❄️","🔔","🎀","🧤","🎅","🌟"];
 
 const bentoShortcuts = [
- {number:"1",title:"December Overview",sub:"Highlights",target:1,icon:"⭐",className:""},
- {number:"2",title:"Maintenance",sub:"Site progress",target:2,icon:"🛠️",className:""},
- {number:"3",title:"Connectivity",sub:"KP and PH",target:3,icon:"📶",className:""},
- {number:"4",title:"Starlink Review",sub:"Usage investigation",target:4,icon:"🛰️",className:""},
- {number:"5",title:"MT-OMS",sub:"System preview",target:7,icon:"🎁",className:""},
- {number:"6",title:"IT Support",sub:"November cases",target:10,icon:"🔔",className:""}
+  {
+    "number": "1",
+    "title": "December Overview",
+    "sub": "Highlights",
+    "target": 1,
+    "icon": "⭐",
+    "className": ""
+  },
+  {
+    "number": "2",
+    "title": "Maintenance",
+    "sub": "Site progress",
+    "target": 2,
+    "icon": "🛠️",
+    "className": ""
+  },
+  {
+    "number": "3",
+    "title": "Starlink Review",
+    "sub": "Usage investigation",
+    "target": 3,
+    "icon": "🛰️",
+    "className": ""
+  },
+  {
+    "number": "4",
+    "title": "M365 Review",
+    "sub": "Email and storage",
+    "target": 4,
+    "icon": "✉️",
+    "className": ""
+  },
+  {
+    "number": "5",
+    "title": "MT-OMS",
+    "sub": "System preview",
+    "target": 5,
+    "icon": "🎁",
+    "className": ""
+  },
+  {
+    "number": "6",
+    "title": "IT Support",
+    "sub": "November cases",
+    "target": 8,
+    "icon": "🔔",
+    "className": ""
+  }
 ];
 
 function escapeHtml(value) {
