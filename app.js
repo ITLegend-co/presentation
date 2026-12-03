@@ -171,7 +171,7 @@ const bentoShortcuts = [
   {
     "number": "4",
     "title": "M365 Review",
-    "sub": "Email and storage",
+    "sub": "Replacement proposal",
     "target": 4,
     "icon": "✉️",
     "className": ""
